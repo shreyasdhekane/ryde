@@ -1,0 +1,194 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum RideStatus {
+  REQUESTED
+  MATCHING
+  DRIVER_ASSIGNED
+  DRIVER_ARRIVING
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum VehicleType {
+  STANDARD
+  PREMIUM
+}
+
+enum PaymentMethodType {
+  CARD
+  WALLET
+  CASH
+}
+
+enum DiscountType {
+  PERCENT
+  FLAT
+}
+
+model User {
+  id             String          @id @default(cuid())
+  name           String
+  email          String          @unique
+  phone          String          @unique
+  passwordHash   String
+  createdAt      DateTime        @default(now())
+
+  savedPlaces    SavedPlace[]
+  paymentMethods PaymentMethod[]
+  rides          Ride[]
+  notifications  Notification[]
+}
+
+model SavedPlace {
+  id        String   @id @default(cuid())
+  userId    String
+  label     String
+  address   String
+  lat       Float
+  lng       Float
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Vehicle {
+  id         String      @id @default(cuid())
+  type       VehicleType @unique
+  label      String
+  baseFare   Float
+  perKmRate  Float
+  capacity   Int
+
+  rides Ride[]
+}
+
+model PromoCode {
+  id           String       @id @default(cuid())
+  code         String       @unique
+  discountType DiscountType
+  value        Float
+  expiresAt    DateTime
+
+  rides Ride[]
+}
+
+model SimulatedDriver {
+  id       String @id @default(cuid())
+  name     String
+  photoUrl String
+  rating   Float
+  car      String
+  plate    String
+
+  rides Ride[]
+}
+
+model Ride {
+  id         String     @id @default(cuid())
+  userId     String
+  driverId   String?
+  vehicleId  String
+  promoId    String?
+
+  status       RideStatus @default(REQUESTED)
+  pickupLabel  String
+  pickupLat    Float
+  pickupLng    Float
+  dropoffLabel String
+  dropoffLat   Float
+  dropoffLng   Float
+  routePolyline String?
+
+  fareEstimate Float
+  fareFinal    Float?
+  cancelReason String?
+
+  createdAt  DateTime @default(now())
+  matchedAt  DateTime?
+  startedAt  DateTime?
+  completedAt DateTime?
+
+  user    User             @relation(fields: [userId], references: [id])
+  driver  SimulatedDriver? @relation(fields: [driverId], references: [id])
+  vehicle Vehicle          @relation(fields: [vehicleId], references: [id])
+  promo   PromoCode?       @relation(fields: [promoId], references: [id])
+
+  messages    Message[]
+  rating      Rating?
+  transaction Transaction?
+  pings       DriverLocationPing[]
+}
+
+model DriverLocationPing {
+  id        String   @id @default(cuid())
+  rideId    String
+  lat       Float
+  lng       Float
+  createdAt DateTime @default(now())
+
+  ride Ride @relation(fields: [rideId], references: [id], onDelete: Cascade)
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  rideId    String
+  sender    String // "rider" | "driver"
+  body      String
+  sentAt    DateTime @default(now())
+
+  ride Ride @relation(fields: [rideId], references: [id], onDelete: Cascade)
+}
+
+model Rating {
+  id      String  @id @default(cuid())
+  rideId  String  @unique
+  stars   Int
+  mood    String?
+  tip     Float   @default(0)
+  comment String?
+
+  ride Ride @relation(fields: [rideId], references: [id], onDelete: Cascade)
+}
+
+model PaymentMethod {
+  id          String            @id @default(cuid())
+  userId      String
+  type        PaymentMethodType
+  label       String
+  stripePmId  String?
+  isDefault   Boolean           @default(false)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Transaction {
+  id        String   @id @default(cuid())
+  rideId    String   @unique
+  amount    Float
+  method    PaymentMethodType
+  stripeRef String?
+  status    String // "pending" | "succeeded" | "failed"
+  createdAt DateTime @default(now())
+
+  ride Ride @relation(fields: [rideId], references: [id], onDelete: Cascade)
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  type      String
+  title     String
+  body      String
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
