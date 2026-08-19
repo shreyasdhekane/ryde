@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   FlatList,
+  Image,
   Pressable,
   StyleSheet,
   Text,
@@ -13,7 +14,6 @@ import { CompositeScreenProps } from "@react-navigation/native";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
 import { Screen } from "../components/Screen";
-import { Button } from "../components/Button";
 import { colors, layout, radius, spacing, type } from "../theme/tokens";
 import {
   AppStackParamList,
@@ -39,11 +39,6 @@ interface SavedPlace {
 interface PlaceRow extends PlacePoint {
   address?: string;
 }
-
-// Emulators without a GPS fix reject getCurrentPositionAsync even once
-// permission is granted; fall back to a plausible address so the map card
-// still has something to show visually instead of an error state.
-const FALLBACK_REGION = { latitude: 37.7955, longitude: -122.3937, latitudeDelta: 0.05, longitudeDelta: 0.05 };
 
 // Demo destinations stand in for a Places autocomplete search, which needs a
 // Google Places API key that isn't part of this scaffold.
@@ -72,39 +67,17 @@ export function HomeScreen({ navigation }: Props) {
   });
   const [savedPlaces, setSavedPlaces] = useState<SavedPlace[]>([]);
   const [query, setQuery] = useState("");
-  const [locationGranted, setLocationGranted] = useState(false);
-  const [locationError, setLocationError] = useState<string | null>(null);
-
-  async function useCurrentLocation() {
-    const pos = await Location.getCurrentPositionAsync({});
-    setRegion((r) => ({
-      ...r,
-      latitude: pos.coords.latitude,
-      longitude: pos.coords.longitude,
-    }));
-    setLocationGranted(true);
-  }
-
-  async function requestLocation() {
-    setLocationError(null);
-    try {
-      const { status } = await Location.requestForegroundPermissionsAsync();
-      if (status !== "granted") {
-        setLocationError("Location permission was denied.");
-        return;
-      }
-      await useCurrentLocation();
-    } catch {
-      // No GPS fix available (common on emulators) — show a demo location instead.
-      setRegion((r) => ({ ...r, ...FALLBACK_REGION }));
-      setLocationGranted(true);
-    }
-  }
 
   useEffect(() => {
     (async () => {
       const { status } = await Location.getForegroundPermissionsAsync();
-      if (status === "granted") await useCurrentLocation();
+      if (status !== "granted") return;
+      const pos = await Location.getCurrentPositionAsync({});
+      setRegion((r) => ({
+        ...r,
+        latitude: pos.coords.latitude,
+        longitude: pos.coords.longitude,
+      }));
     })().catch(() => {});
     apiRequest<SavedPlace[]>("/places")
       .then(setSavedPlaces)
@@ -150,6 +123,12 @@ export function HomeScreen({ navigation }: Props) {
             <Text style={styles.welcome}>
               Welcome, {user?.name?.split(" ")[0] ?? "rider"}
             </Text>
+
+            <Image
+              source={require("../../assets/Order ride-cuate.png")}
+              style={styles.heroImage}
+              resizeMode="contain"
+            />
 
             <View style={styles.searchBar}>
               <Ionicons name="search" size={18} color={colors.accent} />
@@ -203,41 +182,6 @@ export function HomeScreen({ navigation }: Props) {
                 </Text>
               </View>
             </View>
-
-            <Text style={[styles.sectionLabel, { fontSize: 20 }]}>
-              You are here
-            </Text>
-            {locationGranted ? (
-              <View style={styles.mapCard}>
-                <View style={styles.locationBadge}>
-                  <Ionicons name="locate" size={22} color={colors.accentInk} />
-                </View>
-                <Text style={styles.locationCardText}>Location enabled</Text>
-                <Text style={styles.locationCardSubtext}>Nearby drivers can find you</Text>
-              </View>
-            ) : (
-              <View style={styles.mapPlaceholder}>
-                <Ionicons
-                  name="navigate-outline"
-                  size={22}
-                  color={colors.inkSoft}
-                />
-                <Text style={styles.mapPlaceholderText}>
-                  Turn on location to see nearby rides
-                </Text>
-                <View style={styles.mapPlaceholderButton}>
-                  <Button
-                    label="Enable location access"
-                    onPress={() => requestLocation()}
-                  />
-                </View>
-                {locationError && (
-                  <Text style={styles.mapPlaceholderError}>
-                    {locationError}
-                  </Text>
-                )}
-              </View>
-            )}
           </View>
         }
       />
@@ -251,6 +195,11 @@ const styles = StyleSheet.create({
     paddingBottom: layout.tabBarClearance,
   },
   welcome: { ...type.h1, color: colors.ink, marginBottom: spacing.lg },
+  heroImage: {
+    width: "100%",
+    height: 280,
+    marginBottom: spacing.lg,
+  },
   searchBar: {
     flexDirection: "row",
     alignItems: "center",
@@ -319,47 +268,4 @@ const styles = StyleSheet.create({
   },
   comingSoonText: { ...type.caption, color: colors.inkSoft },
   promoBody2: { ...type.caption, color: colors.inkSoft, marginTop: spacing.xs },
-  mapCard: {
-    height: 160,
-    borderRadius: radius.lg,
-    backgroundColor: colors.surfaceAlt,
-    borderWidth: 1,
-    borderColor: colors.rule,
-    alignItems: "center",
-    justifyContent: "center",
-    gap: spacing.xs,
-  },
-  locationBadge: {
-    width: 44,
-    height: 44,
-    borderRadius: radius.pill,
-    backgroundColor: colors.accent,
-    alignItems: "center",
-    justifyContent: "center",
-    marginBottom: spacing.xs,
-  },
-  locationCardText: { ...type.h3, color: colors.ink },
-  locationCardSubtext: { ...type.caption, color: colors.inkSoft },
-  mapPlaceholder: {
-    height: 160,
-    borderRadius: radius.lg,
-    backgroundColor: colors.bg,
-    borderWidth: 1,
-    borderColor: colors.rule,
-    alignItems: "center",
-    justifyContent: "center",
-    gap: spacing.sm,
-    paddingHorizontal: spacing.lg,
-  },
-  mapPlaceholderText: {
-    ...type.caption,
-    color: colors.inkSoft,
-    textAlign: "center",
-  },
-  mapPlaceholderButton: { marginTop: spacing.xs },
-  mapPlaceholderError: {
-    ...type.caption,
-    color: colors.danger,
-    textAlign: "center",
-  },
 });

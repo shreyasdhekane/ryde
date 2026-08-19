@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { Screen } from '../components/Screen';
 import { Button } from '../components/Button';
@@ -9,13 +9,11 @@ import { apiRequest } from '../api/client';
 
 type Props = NativeStackScreenProps<AppStackParamList, 'TripComplete'>;
 
-const MOODS = ['😞', '😐', '🙂', '😄', '🤩'];
 const TIPS = [0, 2, 4, 6];
 
 export function TripCompleteScreen({ route, navigation }: Props) {
   const { rideId, fare } = route.params;
   const [stars, setStars] = useState(5);
-  const [mood, setMood] = useState<string | null>(null);
   const [tip, setTip] = useState(0);
   const [submitting, setSubmitting] = useState(false);
 
@@ -23,7 +21,7 @@ export function TripCompleteScreen({ route, navigation }: Props) {
     setSubmitting(true);
     await apiRequest(`/rides/${rideId}/rating`, {
       method: 'POST',
-      body: { stars, mood: mood ?? undefined, tip },
+      body: { stars, tip },
     });
     navigation.reset({ index: 0, routes: [{ name: 'Tabs' }] });
   }
@@ -32,15 +30,6 @@ export function TripCompleteScreen({ route, navigation }: Props) {
     <Screen>
       <Text style={styles.title}>You've arrived</Text>
       <Text style={styles.fare}>${(fare + tip).toFixed(2)}</Text>
-
-      <Text style={styles.sectionLabel}>How was the trip?</Text>
-      <View style={styles.moodRow}>
-        {MOODS.map((m) => (
-          <Pressable key={m} onPress={() => setMood(m)} style={[styles.moodBtn, mood === m && styles.moodBtnSelected]}>
-            <Text style={styles.moodEmoji}>{m}</Text>
-          </Pressable>
-        ))}
-      </View>
 
       <Text style={styles.sectionLabel}>Rate your driver</Text>
       <View style={styles.starsRow}>
@@ -60,7 +49,13 @@ export function TripCompleteScreen({ route, navigation }: Props) {
         ))}
       </View>
 
-      <View style={{ flex: 1 }} />
+      <View style={styles.heroWrap}>
+        <Image
+          source={require('../../assets/Car driving-pana.png')}
+          style={styles.heroImage}
+          resizeMode="contain"
+        />
+      </View>
       <Button label="Submit" onPress={submit} loading={submitting} />
     </Screen>
   );
@@ -70,10 +65,6 @@ const styles = StyleSheet.create({
   title: { ...type.h1, color: colors.ink, marginTop: spacing.xl },
   fare: { ...type.h1, color: colors.accent, fontSize: 34, marginBottom: spacing.lg },
   sectionLabel: { ...type.h3, color: colors.inkSoft, marginTop: spacing.lg, marginBottom: spacing.sm },
-  moodRow: { flexDirection: 'row', gap: spacing.sm },
-  moodBtn: { padding: spacing.sm, borderRadius: radius.md, borderWidth: 1, borderColor: colors.rule },
-  moodBtnSelected: { borderColor: colors.accent, backgroundColor: colors.surfaceAlt },
-  moodEmoji: { fontSize: 24 },
   starsRow: { flexDirection: 'row', gap: spacing.xs },
   star: { fontSize: 32, color: colors.rule },
   starFilled: { color: colors.accent },
@@ -82,4 +73,6 @@ const styles = StyleSheet.create({
   tipChipSelected: { borderColor: colors.accent, backgroundColor: colors.surfaceAlt },
   tipLabel: { ...type.caption, color: colors.inkSoft },
   tipLabelSelected: { color: colors.accent },
+  heroWrap: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  heroImage: { width: '100%', height: 260 },
 });

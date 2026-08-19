@@ -11,7 +11,7 @@ export function OnboardingScreen({ navigation }: Props) {
   return (
     <Screen>
       <View style={styles.spacer}>
-        <Image source={require('../../assets/taxi.png')} style={styles.badge} resizeMode="contain" />
+        <Image source={require('../../assets/City driver-cuate.png')} style={styles.badge} resizeMode="contain" />
       </View>
       <View style={styles.hero}>
         <Text style={styles.wordmark}>Ryde</Text>
@@ -28,7 +28,7 @@ export function OnboardingScreen({ navigation }: Props) {
 
 const styles = StyleSheet.create({
   spacer: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  badge: { width: 220, height: 220 },
+  badge: { width: 280, height: 280 },
   hero: { alignItems: 'center', marginBottom: spacing.xxl },
   wordmark: { ...type.h1, color: colors.accent, fontSize: 40, marginBottom: spacing.xs },
   tagline: { ...type.body, color: colors.inkSoft },
