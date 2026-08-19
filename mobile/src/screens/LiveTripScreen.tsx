@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
-import MapView, { Marker } from 'react-native-maps';
+import { Image, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -70,18 +69,14 @@ export function LiveTripScreen({ route, navigation }: Props) {
 
   return (
     <View style={styles.container}>
-      <MapView
-        style={styles.map}
-        region={
-          driverLocation
-            ? { latitude: driverLocation.lat, longitude: driverLocation.lng, latitudeDelta: 0.03, longitudeDelta: 0.03 }
-            : undefined
-        }
-      >
+      <View style={styles.map}>
+        <Image source={require('../../assets/map-bloomington.jpg')} style={styles.mapImage} resizeMode="cover" />
         {driverLocation && (
-          <Marker coordinate={{ latitude: driverLocation.lat, longitude: driverLocation.lng }} pinColor={colors.accent} />
+          <View style={styles.driverPin}>
+            <Ionicons name="car" size={16} color={colors.accentInk} />
+          </View>
         )}
-      </MapView>
+      </View>
 
       <Pressable
         style={[styles.backButton, { top: insets.top + spacing.sm }]}
@@ -135,6 +130,22 @@ export function LiveTripScreen({ route, navigation }: Props) {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.bg },
   map: { flex: 1 },
+  mapImage: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
+  driverPin: {
+    position: 'absolute',
+    top: '50%',
+    left: '50%',
+    marginTop: -18,
+    marginLeft: -18,
+    width: 36,
+    height: 36,
+    borderRadius: radius.pill,
+    backgroundColor: colors.accent,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 2,
+    borderColor: colors.bg,
+  },
   backButton: {
     position: 'absolute',
     left: spacing.md,

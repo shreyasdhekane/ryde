@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, Image, StyleSheet, Text, View } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { Screen } from '../components/Screen';
 import { colors, spacing, type } from '../theme/tokens';
@@ -72,7 +72,9 @@ export function MatchingScreen({ route, navigation }: Props) {
   }, [rideId]);
 
   return (
-    <Screen>
+    <Screen padded={false}>
+      <Image source={require('../../assets/map-indianapolis.jpg')} style={styles.bg} resizeMode="cover" />
+      <View style={styles.tint} />
       <View style={styles.center}>
         <View style={styles.radarWrap}>
           <RadarPulse delay={0} />
@@ -88,6 +90,8 @@ export function MatchingScreen({ route, navigation }: Props) {
 }
 
 const styles = StyleSheet.create({
+  bg: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
+  tint: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(19,18,16,0.72)' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   radarWrap: { width: 140, height: 140, alignItems: 'center', justifyContent: 'center', marginBottom: spacing.xl },
   pulse: {
