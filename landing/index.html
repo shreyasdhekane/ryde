@@ -44,36 +44,21 @@
     </section>
 
     <section class="showcase">
-      <div class="showcase-inner">
-        <div class="phone">
-          <img src="assets/screen-home.png" alt="Ryde home screen with search bar and saved places" />
-          <p class="phone-caption">Home</p>
+      <div class="carousel" id="carousel">
+        <div class="carousel-slide">
+          <div class="phone"><img id="slide-img-0" src="" alt="" /></div>
+          <p class="phone-caption" id="slide-cap-0"></p>
         </div>
-        <div class="phone">
-          <img src="assets/screen-book.png" alt="Ryde choose-a-ride screen with vehicle options and saved card" />
-          <p class="phone-caption">Choose a ride</p>
+        <div class="carousel-slide">
+          <div class="phone"><img id="slide-img-1" src="" alt="" /></div>
+          <p class="phone-caption" id="slide-cap-1"></p>
         </div>
-        <div class="phone">
-          <img src="assets/screen-ridedetails.jpg" alt="Ryde ride details screen with a route map, fare, and rating" />
-          <p class="phone-caption">Ride details</p>
-        </div>
-        <div class="phone">
-          <img src="assets/screen-payments.png" alt="Ryde payment methods screen with saved cards" />
-          <p class="phone-caption">Payment methods</p>
-        </div>
-        <div class="phone">
-          <img src="assets/screen-safety.png" alt="Ryde Safety screen with ride safety tips" />
-          <p class="phone-caption">Ryde Safety</p>
-        </div>
-        <div class="phone">
-          <img src="assets/screen-inbox.png" alt="Ryde inbox screen with trip and promo notifications" />
-          <p class="phone-caption">Inbox</p>
-        </div>
-        <div class="phone">
-          <img src="assets/screen-profile.png" alt="Ryde profile screen with ride stats and account options" />
-          <p class="phone-caption">Profile</p>
+        <div class="carousel-slide">
+          <div class="phone"><img id="slide-img-2" src="" alt="" /></div>
+          <p class="phone-caption" id="slide-cap-2"></p>
         </div>
       </div>
+      <div class="carousel-dots" id="carouselDots"></div>
     </section>
 
     <section class="features" id="features">
@@ -157,5 +142,75 @@
       <a class="btn btn-ghost" href="https://github.com/shreyasdhekane/ryde" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var SLIDES = [
+        { src: 'assets/screen-home.png', alt: 'Ryde home screen with search bar and saved places', caption: 'Home' },
+        { src: 'assets/screen-book.png', alt: 'Ryde choose-a-ride screen with vehicle options and saved card', caption: 'Choose a ride' },
+        { src: 'assets/screen-ridedetails.jpg', alt: 'Ryde ride details screen with a route map, fare, and rating', caption: 'Ride details' },
+        { src: 'assets/screen-payments.png', alt: 'Ryde payment methods screen with saved cards', caption: 'Payment methods' },
+        { src: 'assets/screen-safety.png', alt: 'Ryde Safety screen with ride safety tips', caption: 'Ryde Safety' },
+        { src: 'assets/screen-inbox.png', alt: 'Ryde inbox screen with trip and promo notifications', caption: 'Inbox' },
+        { src: 'assets/screen-profile.png', alt: 'Ryde profile screen with ride stats and account options', caption: 'Profile' }
+      ];
+      var VISIBLE = 3;
+      var count = SLIDES.length;
+      var carousel = document.getElementById('carousel');
+      var dotsWrap = document.getElementById('carouselDots');
+      var imgs = [];
+      var caps = [];
+      for (var i = 0; i < VISIBLE; i++) {
+        imgs.push(document.getElementById('slide-img-' + i));
+        caps.push(document.getElementById('slide-cap-' + i));
+      }
+
+      var start = 0;
+      var AUTOPLAY_MS = 4000;
+
+      for (var d = 0; d < count; d++) {
+        var dot = document.createElement('button');
+        dot.className = 'carousel-dot' + (d === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', 'Show ' + SLIDES[d].caption);
+        (function (slideIndex) {
+          dot.addEventListener('click', function () {
+            start = slideIndex;
+            render();
+            restart();
+          });
+        })(d);
+        dotsWrap.appendChild(dot);
+      }
+      var dots = dotsWrap.children;
+
+      function render() {
+        for (var i = 0; i < VISIBLE; i++) {
+          var s = SLIDES[(start + i) % count];
+          imgs[i].src = s.src;
+          imgs[i].alt = s.alt;
+          caps[i].textContent = s.caption;
+        }
+        for (var j = 0; j < count; j++) {
+          dots[j].classList.toggle('active', j === start);
+        }
+      }
+
+      function advance() {
+        start = (start + 1) % count;
+        render();
+      }
+
+      var timer = setInterval(advance, AUTOPLAY_MS);
+      function restart() {
+        clearInterval(timer);
+        timer = setInterval(advance, AUTOPLAY_MS);
+      }
+
+      carousel.addEventListener('mouseenter', function () { clearInterval(timer); });
+      carousel.addEventListener('mouseleave', restart);
+
+      render();
+    })();
+  </script>
 </body>
 </html>
