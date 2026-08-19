@@ -4,9 +4,14 @@ interface FareInput {
   distanceKm: number;
   discountType?: "PERCENT" | "FLAT" | null;
   discountValue?: number | null;
+  shared?: boolean;
 }
 
-export function estimateFare({ baseFare, perKmRate, distanceKm, discountType, discountValue }: FareInput): number {
+// Sharing a ride trades a small wait for a lower fare, same tradeoff real
+// carpool options make — we don't simulate multi-rider matching, just the discount.
+const SHARED_RIDE_DISCOUNT = 0.2;
+
+export function estimateFare({ baseFare, perKmRate, distanceKm, discountType, discountValue, shared }: FareInput): number {
   const raw = baseFare + perKmRate * distanceKm;
 
   let discounted = raw;
@@ -14,6 +19,10 @@ export function estimateFare({ baseFare, perKmRate, distanceKm, discountType, di
     discounted = raw * (1 - discountValue / 100);
   } else if (discountType === "FLAT" && discountValue) {
     discounted = raw - discountValue;
+  }
+
+  if (shared) {
+    discounted *= 1 - SHARED_RIDE_DISCOUNT;
   }
 
   return Math.max(Math.round(discounted * 100) / 100, baseFare * 0.5);

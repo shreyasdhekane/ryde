@@ -20,6 +20,7 @@ enum RideStatus {
 enum VehicleType {
   STANDARD
   PREMIUM
+  ACCESSIBLE
 }
 
 enum PaymentMethodType {
@@ -110,6 +111,7 @@ model Ride {
   fareEstimate Float
   fareFinal    Float?
   cancelReason String?
+  shared       Boolean  @default(false)
 
   createdAt  DateTime @default(now())
   matchedAt  DateTime?

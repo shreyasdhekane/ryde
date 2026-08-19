@@ -14,6 +14,7 @@ const createRideSchema = z.object({
   // Payment is selected here but not charged until the trip completes (see /rating);
   // there's no saved-payment-method CRUD yet, so this stays a plain enum for now.
   paymentMethod: z.enum(["CARD", "WALLET", "CASH"]).default("CASH"),
+  shared: z.boolean().default(false),
 });
 
 const cancelSchema = z.object({ reason: z.string().min(1) });
@@ -28,7 +29,7 @@ export function createRidesRouter(io: Server) {
   router.post("/", async (req: AuthedRequest, res) => {
     const parsed = createRideSchema.safeParse(req.body);
     if (!parsed.success) return res.status(400).json({ error: parsed.error.flatten() });
-    const { vehicleId, promoCode, pickup, dropoff } = parsed.data;
+    const { vehicleId, promoCode, pickup, dropoff, shared } = parsed.data;
 
     const vehicle = await prisma.vehicle.findUnique({ where: { id: vehicleId } });
     if (!vehicle) return res.status(404).json({ error: "Unknown vehicle type" });
@@ -44,6 +45,7 @@ export function createRidesRouter(io: Server) {
       distanceKm,
       discountType: promo?.discountType ?? null,
       discountValue: promo?.value ?? null,
+      shared,
     });
 
     const ride = await prisma.ride.create({
@@ -59,6 +61,7 @@ export function createRidesRouter(io: Server) {
         dropoffLat: dropoff.lat,
         dropoffLng: dropoff.lng,
         fareEstimate,
+        shared,
       },
     });
 

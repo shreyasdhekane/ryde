@@ -13,6 +13,11 @@ async function main() {
     update: {},
     create: { type: "PREMIUM", label: "Premium", baseFare: 4.0, perKmRate: 1.8, capacity: 4 },
   });
+  await prisma.vehicle.upsert({
+    where: { type: "ACCESSIBLE" },
+    update: {},
+    create: { type: "ACCESSIBLE", label: "Accessible", baseFare: 2.5, perKmRate: 1.1, capacity: 4 },
+  });
 
   await prisma.promoCode.upsert({
     where: { code: "WELCOME20" },
