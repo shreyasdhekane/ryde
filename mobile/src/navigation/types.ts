@@ -19,6 +19,7 @@ export type AppStackParamList = {
   TripComplete: { rideId: string; fare: number };
   RideDetails: { rideId: string };
   PaymentMethods: undefined;
+  RydeSafety: undefined;
 };
 
 export type TabParamList = {

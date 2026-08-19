@@ -7,6 +7,7 @@ import { ChatScreen } from '../screens/ChatScreen';
 import { TripCompleteScreen } from '../screens/TripCompleteScreen';
 import { RideDetailsScreen } from '../screens/RideDetailsScreen';
 import { PaymentMethodsScreen } from '../screens/PaymentMethodsScreen';
+import { RydeSafetyScreen } from '../screens/RydeSafetyScreen';
 import { colors } from '../theme/tokens';
 import { AppStackParamList } from './types';
 
@@ -30,6 +31,7 @@ export function AppNavigator() {
       <Stack.Screen name="TripComplete" component={TripCompleteScreen} options={{ headerShown: false, gestureEnabled: false }} />
       <Stack.Screen name="RideDetails" component={RideDetailsScreen} options={{ headerShown: false, presentation: 'modal' }} />
       <Stack.Screen name="PaymentMethods" component={PaymentMethodsScreen} options={{ headerShown: false, presentation: 'modal' }} />
+      <Stack.Screen name="RydeSafety" component={RydeSafetyScreen} options={{ headerShown: false, presentation: 'modal' }} />
     </Stack.Navigator>
   );
 }

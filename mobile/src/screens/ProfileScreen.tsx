@@ -71,13 +71,10 @@ export function ProfileScreen({ navigation }: Props) {
             <Ionicons name="chevron-forward" size={18} color={colors.inkSoft} style={styles.rowChevron} />
           </Pressable>
           <View style={styles.rowDivider} />
-          <Pressable
-            style={styles.row}
-            onPress={() => Alert.alert('Ryde Safety', "This feature isn't available yet.")}
-          >
+          <Pressable style={styles.row} onPress={() => navigation.navigate('RydeSafety')}>
             <Ionicons name="shield-checkmark-outline" size={20} color={colors.ink} />
             <Text style={styles.rowLabel}>Ryde Safety</Text>
-            <Text style={styles.comingSoon}>Coming soon</Text>
+            <Ionicons name="chevron-forward" size={18} color={colors.inkSoft} style={styles.rowChevron} />
           </Pressable>
           <View style={styles.rowDivider} />
           <Pressable
