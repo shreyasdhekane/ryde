@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ryde — Get there, on your schedule.</title>
+  <meta name="description" content="Ryde is a full-stack taxi-booking app: Expo/React Native rider app + Node/Express/Prisma/PostgreSQL backend with live ride simulation." />
+  <link rel="icon" href="assets/hero-illustration.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="wordmark">Ryde</div>
+      <a class="btn btn-ghost" href="https://github.com/shreyasdhekane/ryde" target="_blank" rel="noopener">View on GitHub</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Full-stack portfolio project</p>
+          <h1>Get there, <span>on your schedule.</span></h1>
+          <p class="lede">
+            A Lyft/Uber-style rider app built end to end — Expo &amp; React Native on the
+            front, Node, Express, Prisma and PostgreSQL on the back, with a live
+            socket-driven ride simulation in between.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://github.com/shreyasdhekane/ryde" target="_blank" rel="noopener">
+              View the code
+            </a>
+            <a class="btn btn-ghost" href="#features">See what it does</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img src="assets/hero-illustration.png" alt="Illustration of a rider hailing a ride on their phone" />
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase">
+      <div class="showcase-inner">
+        <div class="phone">
+          <img src="assets/screen-home.png" alt="Ryde home screen with search bar and saved places" />
+        </div>
+        <div class="phone phone-mid">
+          <img src="assets/screen-book.png" alt="Ryde choose-a-ride screen with vehicle options and saved card" />
+        </div>
+        <div class="phone">
+          <img src="assets/screen-profile.png" alt="Ryde profile screen with ride stats and account options" />
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="features">
+      <div class="section-inner">
+        <p class="eyebrow center">What's actually working</p>
+        <h2 class="center">Every screen is backed by real data</h2>
+        <p class="section-lede center">
+          No dead buttons. Features either run on real endpoints or are
+          honestly labeled as not built yet.
+        </p>
+
+        <div class="grid">
+          <div class="card">
+            <div class="card-icon">🚕</div>
+            <h3>Live ride simulation</h3>
+            <p>Socket.IO drives a simulated driver from matching through arrival, with real-time status updates on the trip screen.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">💳</div>
+            <h3>Saved payment methods</h3>
+            <p>Full CRUD on saved cards — add, remove, set a default — backed by its own Postgres table and API.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">♿</div>
+            <h3>Accessible &amp; ride-share options</h3>
+            <p>Real vehicle types and a genuine fare discount for shared rides, not just decorative toggles.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🛡️</div>
+            <h3>Ryde Safety manual</h3>
+            <p>A real in-app safety guide — seatbelts, verifying your driver, sharing your trip — not a placeholder.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🧾</div>
+            <h3>Ride history &amp; receipts</h3>
+            <p>Every past ride, grouped by date, with fare, rating, and a one-tap rebook using the real pickup/dropoff.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">💬</div>
+            <h3>In-trip chat &amp; notifications</h3>
+            <p>Live chat with your driver during a trip, plus a real notifications inbox with read/unread state.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stack">
+      <div class="section-inner">
+        <p class="eyebrow center">Under the hood</p>
+        <h2 class="center">One codebase, two real apps</h2>
+        <div class="stack-cols">
+          <div class="stack-col">
+            <h3>Mobile</h3>
+            <ul class="pill-list">
+              <li>Expo (SDK 57)</li>
+              <li>React Native</li>
+              <li>TypeScript</li>
+              <li>Zustand</li>
+              <li>React Navigation</li>
+            </ul>
+          </div>
+          <div class="stack-col">
+            <h3>Backend</h3>
+            <ul class="pill-list">
+              <li>Node.js + Express</li>
+              <li>Prisma ORM</li>
+              <li>PostgreSQL</li>
+              <li>Socket.IO</li>
+              <li>JWT auth</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="wordmark small">Ryde</div>
+      <p>Built by Shreyas as a portfolio project.</p>
+      <a class="btn btn-ghost" href="https://github.com/shreyasdhekane/ryde" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </footer>
+</body>
+</html>
