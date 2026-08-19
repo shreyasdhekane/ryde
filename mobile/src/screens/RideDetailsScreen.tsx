@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { colors, radius, spacing, type } from '../theme/tokens';
@@ -76,6 +76,12 @@ export function RideDetailsScreen({ route, navigation }: Props) {
       </View>
 
       <ScrollView contentContainerStyle={styles.content}>
+        <View style={styles.mapPreview}>
+          <Image source={require('../../assets/map-los-angeles.jpg')} style={styles.mapImage} resizeMode="cover" />
+          <View style={[styles.pinPickup, { top: '28%', left: '20%' }]} />
+          <View style={[styles.pinDropoff, { top: '62%', left: '68%' }]} />
+        </View>
+
         <View style={styles.routeCard}>
           <View style={styles.routeRow}>
             <Ionicons name="ellipse" size={10} color={colors.teal} />
@@ -186,6 +192,31 @@ const styles = StyleSheet.create({
   },
   headerTitle: { ...type.h3, color: colors.ink },
   content: { paddingHorizontal: spacing.lg, paddingBottom: spacing.xxl },
+  mapPreview: {
+    height: 180,
+    borderRadius: radius.lg,
+    overflow: 'hidden',
+    marginBottom: spacing.sm,
+  },
+  mapImage: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
+  pinPickup: {
+    position: 'absolute',
+    width: 16,
+    height: 16,
+    borderRadius: 8,
+    backgroundColor: colors.teal,
+    borderWidth: 2,
+    borderColor: colors.bg,
+  },
+  pinDropoff: {
+    position: 'absolute',
+    width: 16,
+    height: 16,
+    borderRadius: 4,
+    backgroundColor: colors.accent,
+    borderWidth: 2,
+    borderColor: colors.bg,
+  },
   routeCard: {
     backgroundColor: colors.surfaceAlt,
     borderRadius: radius.lg,
