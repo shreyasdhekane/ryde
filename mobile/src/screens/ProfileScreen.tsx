@@ -1,10 +1,19 @@
 import { useEffect, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { CompositeScreenProps } from '@react-navigation/native';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import { Screen } from '../components/Screen';
 import { colors, layout, radius, spacing, type } from '../theme/tokens';
+import { AppStackParamList, TabParamList } from '../navigation/types';
 import { useAuthStore } from '../store/auth';
 import { apiRequest } from '../api/client';
+
+type Props = CompositeScreenProps<
+  BottomTabScreenProps<TabParamList, 'ProfileTab'>,
+  NativeStackScreenProps<AppStackParamList>
+>;
 
 interface RideSummary {
   status: string;
@@ -16,7 +25,7 @@ function memberSince(iso: string) {
   return new Date(iso).toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
 }
 
-export function ProfileScreen() {
+export function ProfileScreen({ navigation }: Props) {
   const user = useAuthStore((s) => s.user);
   const logout = useAuthStore((s) => s.logout);
   const [rides, setRides] = useState<RideSummary[]>([]);
@@ -52,6 +61,33 @@ export function ProfileScreen() {
               <Text style={styles.statLabel}>Total spent</Text>
             </View>
           </View>
+        </View>
+
+        <Text style={styles.sectionLabel}>More</Text>
+        <View style={styles.section}>
+          <Pressable style={styles.row} onPress={() => navigation.navigate('PaymentMethods')}>
+            <Ionicons name="card-outline" size={20} color={colors.ink} />
+            <Text style={styles.rowLabel}>Payment methods</Text>
+            <Ionicons name="chevron-forward" size={18} color={colors.inkSoft} style={styles.rowChevron} />
+          </Pressable>
+          <View style={styles.rowDivider} />
+          <Pressable
+            style={styles.row}
+            onPress={() => Alert.alert('Ryde Safety', "This feature isn't available yet.")}
+          >
+            <Ionicons name="shield-checkmark-outline" size={20} color={colors.ink} />
+            <Text style={styles.rowLabel}>Ryde Safety</Text>
+            <Text style={styles.comingSoon}>Coming soon</Text>
+          </Pressable>
+          <View style={styles.rowDivider} />
+          <Pressable
+            style={styles.row}
+            onPress={() => Alert.alert('Ryde Pass', "This feature isn't available yet.")}
+          >
+            <Ionicons name="ribbon-outline" size={20} color={colors.ink} />
+            <Text style={styles.rowLabel}>Ryde Pass</Text>
+            <Text style={styles.comingSoon}>Coming soon</Text>
+          </Pressable>
         </View>
 
         <Text style={styles.sectionLabel}>Account</Text>
@@ -90,5 +126,8 @@ const styles = StyleSheet.create({
   sectionLabel: { ...type.h3, color: colors.ink, marginTop: spacing.xl, marginBottom: spacing.sm },
   section: { backgroundColor: colors.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.rule, overflow: 'hidden' },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, padding: spacing.md },
-  rowLabel: { ...type.body, color: colors.ink },
+  rowLabel: { ...type.body, color: colors.ink, flex: 1 },
+  rowChevron: { marginLeft: spacing.xs },
+  rowDivider: { height: 1, backgroundColor: colors.rule, marginLeft: spacing.md + 20 + spacing.sm },
+  comingSoon: { ...type.caption, color: colors.inkSoft },
 });

@@ -18,6 +18,7 @@ export type AppStackParamList = {
   Chat: { rideId: string };
   TripComplete: { rideId: string; fare: number };
   RideDetails: { rideId: string };
+  PaymentMethods: undefined;
 };
 
 export type TabParamList = {

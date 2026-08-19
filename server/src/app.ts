@@ -7,6 +7,7 @@ import { placesRouter } from "./routes/places.routes";
 import { vehiclesRouter } from "./routes/vehicles.routes";
 import { promosRouter } from "./routes/promos.routes";
 import { notificationsRouter } from "./routes/notifications.routes";
+import { paymentMethodsRouter } from "./routes/paymentMethods.routes";
 import { createRidesRouter } from "./routes/rides.routes";
 
 export function createApp(io: Server) {
@@ -22,6 +23,7 @@ export function createApp(io: Server) {
   app.use("/vehicles", vehiclesRouter);
   app.use("/promos", promosRouter);
   app.use("/notifications", notificationsRouter);
+  app.use("/payment-methods", paymentMethodsRouter);
   app.use("/rides", createRidesRouter(io));
 
   // express-async-errors forwards rejected promises from the routes above
